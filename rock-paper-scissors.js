@@ -1,5 +1,5 @@
 
-function ComputerChoice()
+function getComputerChoice()
 {
     let computerChoice;
 
@@ -26,22 +26,15 @@ function ComputerChoice()
             console.error("Something went wrong, the computer choice is out of bounds 1-3")
             break;
     }
-    /*
-    if (randomNum === 1)
-    {
-        computerChoice = "Rock";
-    }
-    else if (randomNum === 2)
-    {
-        computerChoice = "Paper";
-    }
-    else if (randomNum === 3)
-    {
-        computerChoice = "Scissors";
-    }
-        */
 
     return computerChoice;
+}
+
+function getHumanChoice()
+{
+    // prompt for string input
+    //assume valid input
+
 }
 
 console.log(ComputerChoice());
