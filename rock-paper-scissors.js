@@ -117,6 +117,20 @@ function playGame(numberOfRounds)
         playRound(getHumanChoice(), getComputerChoice());
     }
 
+    let gameOverMessage = "";
+    if(humanScore > computerScore)
+    {
+        alert("Human Wins! congrats");
+    }
+    else if(computerScore > humanScore)
+    {
+        alert("Computer Wins! better luck next time");
+    }
+    else if(computerScore === humanScore)
+    {
+        alert ("It's a Tie!");
+    }
+
 }
 
 let humanScore = 0;
