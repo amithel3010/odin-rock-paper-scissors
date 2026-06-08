@@ -111,7 +111,7 @@ function playGame(numberOfRounds)
         console.log("Computer score:" + computerScore);
     }
 
-    for (let i = 1; i < numberOfRounds; i++)
+    for (let i = 1; i <= numberOfRounds; i++)
     {
         console.log(`This is round ${i} out of ${numberOfRounds}`)
         playRound(getHumanChoice(), getComputerChoice());
