@@ -8,6 +8,25 @@ function ComputerChoice()
     console.log(randomNum)
 
     //depending on number, choose rock paper or scissors
+    switch (randomNum)
+    {
+        case 1:
+            computerChoice = "Rock";
+            break;
+
+        case 2:
+            computerChoice = "Paper";
+            break;
+
+        case 3:
+            computerChoice = "Scissors";
+            break;
+
+        default:
+            console.error("Something went wrong, the computer choice is out of bounds 1-3")
+            break;
+    }
+    /*
     if (randomNum === 1)
     {
         computerChoice = "Rock";
@@ -20,6 +39,7 @@ function ComputerChoice()
     {
         computerChoice = "Scissors";
     }
+        */
 
     return computerChoice;
 }
