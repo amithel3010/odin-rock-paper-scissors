@@ -37,5 +37,78 @@ function getHumanChoice()
     return prompt("Choose: Rock, Paper or Scissors?")
 }
 
-console.log("Human Choice: " + getHumanChoice());
-console.log("Computer Choice: " + getComputerChoice());
+function playRound(humanChoice, computerChoice)
+{
+    console.log("Human Choice: " + humanChoice);
+    console.log("Computer Choice: " + computerChoice);
+
+    //does this change the vars outside of function?
+    humanChoice = humanChoice.toLowerCase();
+    computerChoice = computerChoice.toLowerCase();
+
+    //this if chain feels inefficient
+    if (humanChoice === "rock")
+    {
+        switch (computerChoice)
+        {
+            case "rock":
+                console.log("it's a tie")
+                break;
+
+            case "paper":
+                console.log("Computer wins!")
+                computerScore++;
+                break;
+
+            case "scissors":
+                console.log("Human wins!")
+                humanScore++;
+                break;
+        }
+    }
+    else if (humanChoice === "paper")
+    {
+        switch (computerChoice)
+        {
+            case "rock":
+                console.log("Human wins!")
+                humanScore++;
+                break;
+
+            case "paper":
+                console.log("It's a tie!")
+                break;
+
+            case "scissors":
+                console.log("Computer wins!")
+                computerScore++;
+                break;
+        }
+    }
+    else if (humanChoice === "scissors")
+    {
+        switch (computerChoice)
+        {
+            case "rock":
+                console.log("Computer wins!")
+                computerScore++;
+                break;
+
+            case "paper":
+                console.log("Human wins!")
+                humanScore++
+                break;
+
+            case "scissors":
+                console.log("It's a tie!")
+                break;
+        }
+    }
+}
+
+let humanScore = 0;
+let computerScore = 0;
+
+playRound(getHumanChoice(), getComputerChoice())
+console.log("Human score:" + humanScore);
+console.log("Computer score:" + computerScore);
