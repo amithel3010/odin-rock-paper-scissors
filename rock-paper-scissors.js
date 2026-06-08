@@ -37,78 +37,89 @@ function getHumanChoice()
     return prompt("Choose: Rock, Paper or Scissors?")
 }
 
-function playRound(humanChoice, computerChoice)
+function playGame(numberOfRounds)
 {
-    console.log("Human Choice: " + humanChoice);
-    console.log("Computer Choice: " + computerChoice);
-
-    //does this change the vars outside of function?
-    humanChoice = humanChoice.toLowerCase();
-    computerChoice = computerChoice.toLowerCase();
-
-    //this if chain feels inefficient
-    if (humanChoice === "rock")
+    function playRound(humanChoice, computerChoice)
     {
-        switch (computerChoice)
+        console.log("Human Choice: " + humanChoice);
+        console.log("Computer Choice: " + computerChoice);
+
+        //does this change the vars outside of function?
+        humanChoice = humanChoice.toLowerCase();
+        computerChoice = computerChoice.toLowerCase();
+
+        //this if chain feels inefficient
+        if (humanChoice === "rock")
         {
-            case "rock":
-                console.log("it's a tie")
-                break;
+            switch (computerChoice)
+            {
+                case "rock":
+                    console.log("it's a tie!")
+                    break;
 
-            case "paper":
-                console.log("Computer wins!")
-                computerScore++;
-                break;
+                case "paper":
+                    console.log("Computer wins!")
+                    computerScore++;
+                    break;
 
-            case "scissors":
-                console.log("Human wins!")
-                humanScore++;
-                break;
+                case "scissors":
+                    console.log("Human wins!")
+                    humanScore++;
+                    break;
+            }
         }
+        else if (humanChoice === "paper")
+        {
+            switch (computerChoice)
+            {
+                case "rock":
+                    console.log("Human wins!")
+                    humanScore++;
+                    break;
+
+                case "paper":
+                    console.log("It's a tie!")
+                    break;
+
+                case "scissors":
+                    console.log("Computer wins!")
+                    computerScore++;
+                    break;
+            }
+        }
+        else if (humanChoice === "scissors")
+        {
+            switch (computerChoice)
+            {
+                case "rock":
+                    console.log("Computer wins!")
+                    computerScore++;
+                    break;
+
+                case "paper":
+                    console.log("Human wins!")
+                    humanScore++
+                    break;
+
+                case "scissors":
+                    console.log("It's a tie!")
+                    break;
+            }
+        }
+
+        console.log("Human score:" + humanScore);
+        console.log("Computer score:" + computerScore);
     }
-    else if (humanChoice === "paper")
+
+    for (let i = 1; i < numberOfRounds; i++)
     {
-        switch (computerChoice)
-        {
-            case "rock":
-                console.log("Human wins!")
-                humanScore++;
-                break;
-
-            case "paper":
-                console.log("It's a tie!")
-                break;
-
-            case "scissors":
-                console.log("Computer wins!")
-                computerScore++;
-                break;
-        }
+        console.log(`This is round ${i} out of ${numberOfRounds}`)
+        playRound(getHumanChoice(), getComputerChoice());
     }
-    else if (humanChoice === "scissors")
-    {
-        switch (computerChoice)
-        {
-            case "rock":
-                console.log("Computer wins!")
-                computerScore++;
-                break;
 
-            case "paper":
-                console.log("Human wins!")
-                humanScore++
-                break;
-
-            case "scissors":
-                console.log("It's a tie!")
-                break;
-        }
-    }
 }
 
 let humanScore = 0;
 let computerScore = 0;
 
-playRound(getHumanChoice(), getComputerChoice())
-console.log("Human score:" + humanScore);
-console.log("Computer score:" + computerScore);
+playGame(5);
