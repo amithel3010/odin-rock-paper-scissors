@@ -5,7 +5,7 @@ function getComputerChoice()
 
     //generate a random number between 1 and 3
     let randomNum = Math.floor(Math.random() * 3) + 1
-    console.log(randomNum)
+    //console.log(randomNum)
 
     //depending on number, choose rock paper or scissors
     switch (randomNum)
@@ -34,7 +34,8 @@ function getHumanChoice()
 {
     // prompt for string input
     //assume valid input
-
+    return prompt("Choose: Rock, Paper or Scissors?")
 }
 
-console.log(ComputerChoice());
+console.log("Human Choice: " + getHumanChoice());
+console.log("Computer Choice: " + getComputerChoice());
