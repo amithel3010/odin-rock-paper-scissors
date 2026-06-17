@@ -125,4 +125,4 @@ function playGame(numberOfRounds)
 let humanScore = 0;
 let computerScore = 0;
 
-playGame(5);
+//playGame(5);
