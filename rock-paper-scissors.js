@@ -39,97 +39,86 @@ function getHumanChoice()
 
 function playGame(numberOfRounds)
 {
+    //how do we limit number of rounds
+    roundsPlayed = 0
+
+    const results = document.querySelector("#results")
+    const humanChoicePara = document.querySelector("#human-choice");
+    const computerChoicePara = document.querySelector("#computer-choice");
+    const resultsPara = document.querySelector("#round-scores");
+    const humanScorePara = document.querySelector("#human-score");
+    const computerScorePara = document.querySelector("#computer-score");
+
     function playRound(humanChoice, computerChoice)
     {
-        console.log("Human Choice: " + humanChoice);
-        console.log("Computer Choice: " + computerChoice);
+        //display human and computer choices
 
-        //does this change the vars outside of function?
+        humanChoicePara.textContent = "Human Choice: " + humanChoice;
+        computerChoicePara.textContent = "Computer Choice: " + computerChoice;
+
+        results.appendChild(humanChoicePara);
+        results.appendChild(computerChoicePara);
+
+        //check who won this round and display scores:
         humanChoice = humanChoice.toLowerCase();
         computerChoice = computerChoice.toLowerCase();
 
-        //this if chain feels inefficient
-        if (humanChoice === "rock")
+
+        if ((humanChoice === "rock" && computerChoice === "paper")
+            || (humanChoice === "paper" && computerChoice === "scissors")
+            || (humanChoice === "scissors" && computerChoice === "rock"))
         {
-            switch (computerChoice)
-            {
-                case "rock":
-                    console.log("it's a tie!")
-                    break;
-
-                case "paper":
-                    console.log("Computer wins!")
-                    computerScore++;
-                    break;
-
-                case "scissors":
-                    console.log("Human wins!")
-                    humanScore++;
-                    break;
-            }
+            resultsPara.textContent = "Computer Wins!";
+            computerScore++;
         }
-        else if (humanChoice === "paper")
+        else if ((humanChoice === "rock" && computerChoice === "scissors")
+            || (humanChoice === "paper" && computerChoice === "rock")
+            || (humanChoice === "scissors" && computerChoice === "paper"))
         {
-            switch (computerChoice)
-            {
-                case "rock":
-                    console.log("Human wins!")
-                    humanScore++;
-                    break;
-
-                case "paper":
-                    console.log("It's a tie!")
-                    break;
-
-                case "scissors":
-                    console.log("Computer wins!")
-                    computerScore++;
-                    break;
-            }
+            resultsPara.textContent = "Human Wins!";
+            humanScore++;
         }
-        else if (humanChoice === "scissors")
+        else if (humanChoice === computerChoice)
         {
-            switch (computerChoice)
-            {
-                case "rock":
-                    console.log("Computer wins!")
-                    computerScore++;
-                    break;
-
-                case "paper":
-                    console.log("Human wins!")
-                    humanScore++
-                    break;
-
-                case "scissors":
-                    console.log("It's a tie!")
-                    break;
-            }
+            resultsPara.textContent = "It's a tie...";
         }
 
-        console.log("Human score:" + humanScore);
-        console.log("Computer score:" + computerScore);
+        results.appendChild(resultsPara);
+
+        humanScorePara.textContent = `Human score: ${humanScore}`;
+        computerScorePara.textContent = `Computer score: ${computerScore}`;
+
+        roundsPlayed++;
     }
 
-    for (let i = 1; i <= numberOfRounds; i++)
+    function displayScores()
     {
-        console.log(`This is round ${i} out of ${numberOfRounds}`)
-        playRound(getHumanChoice(), getComputerChoice());
+        const finalScores = document.createElement("p");
+        const humanFinalScore = document.createTextNode("Human score: " + humanScore);
+        const computerFinalScore = document.createTextNode("Computer score: " + computerScore);
+
+        finalScores.appendChild(humanFinalScore);
+        finalScores.appendChild(computerFinalScore);
+        results.appendChild(finalScores);
     }
 
-    let gameOverMessage = "";
-    if(humanScore > computerScore)
+    //make buttons trigger playRound function
+    const buttons = document.querySelectorAll("button");
+
+    buttons.forEach(btn =>
     {
-        alert("Human Wins! congrats");
-    }
-    else if(computerScore > humanScore)
-    {
-        alert("Computer Wins! better luck next time");
-    }
-    else if(computerScore === humanScore)
-    {
-        alert ("It's a Tie!");
-    }
+        btn.addEventListener("click", event =>
+        {
+            if (roundsPlayed < numberOfRounds)
+            {
+                playRound(event.target.id, getComputerChoice())
+            }
+            else
+            {
+                displayScores();
+            }
+        });
+    });
 
 }
 
