@@ -1,128 +1,146 @@
 
 function getComputerChoice()
 {
-    let computerChoice;
-
     //generate a random number between 1 and 3
     let randomNum = Math.floor(Math.random() * 3) + 1
-    //console.log(randomNum)
 
     //depending on number, choose rock paper or scissors
     switch (randomNum)
     {
         case 1:
-            computerChoice = "Rock";
+            return "Rock";
             break;
 
         case 2:
-            computerChoice = "Paper";
+            return "Paper";
             break;
 
         case 3:
-            computerChoice = "Scissors";
+            return "Scissors";
             break;
 
         default:
             console.error("Something went wrong, the computer choice is out of bounds 1-3")
             break;
     }
-
-    return computerChoice;
-}
-
-function getHumanChoice()
-{
-    // prompt for string input
-    //assume valid input
-    return prompt("Choose: Rock, Paper or Scissors?")
 }
 
 function playGame(numberOfRounds)
 {
-    //how do we limit number of rounds
-    roundsPlayed = 0
-
-    const results = document.querySelector("#results")
-    const humanChoicePara = document.querySelector("#human-choice");
-    const computerChoicePara = document.querySelector("#computer-choice");
-    const resultsPara = document.querySelector("#round-scores");
-    const humanScorePara = document.querySelector("#human-score");
-    const computerScorePara = document.querySelector("#computer-score");
-
-    function playRound(humanChoice, computerChoice)
+    function getRoundResults(humanChoice, computerChoice)
     {
-        //display human and computer choices
+        let roundWinner = "";
 
-        humanChoicePara.textContent = "Human Choice: " + humanChoice;
-        computerChoicePara.textContent = "Computer Choice: " + computerChoice;
-
-        results.appendChild(humanChoicePara);
-        results.appendChild(computerChoicePara);
-
-        //check who won this round and display scores:
         humanChoice = humanChoice.toLowerCase();
         computerChoice = computerChoice.toLowerCase();
-
 
         if ((humanChoice === "rock" && computerChoice === "paper")
             || (humanChoice === "paper" && computerChoice === "scissors")
             || (humanChoice === "scissors" && computerChoice === "rock"))
         {
-            resultsPara.textContent = "Computer Wins!";
-            computerScore++;
+            return "computer";
         }
         else if ((humanChoice === "rock" && computerChoice === "scissors")
             || (humanChoice === "paper" && computerChoice === "rock")
             || (humanChoice === "scissors" && computerChoice === "paper"))
         {
-            resultsPara.textContent = "Human Wins!";
-            humanScore++;
+            return "human";
         }
         else if (humanChoice === computerChoice)
         {
-            resultsPara.textContent = "It's a tie...";
+            return "tie";
+        }
+    }
+    function updateScore(roundresults)
+    {
+        switch (roundresults)
+        {
+            case "human":
+                humanScore++;
+                humanScoreText.textContent = (`Human score: ${humanScore}`);
+                computerScoreText.textContent = (`Computer score: ${computerScore}`);
+                break;
+
+            case "computer":
+                computerScore++
+                humanScoreText.textContent = (`Human score: ${humanScore}`);
+                computerScoreText.textContent = (`Computer score: ${computerScore}`);
+                break;
+
+            default:
+                break;
         }
 
-        results.appendChild(resultsPara);
 
-        humanScorePara.textContent = `Human score: ${humanScore}`;
-        computerScorePara.textContent = `Computer score: ${computerScore}`;
-
-        roundsPlayed++;
     }
-
-    function displayScores()
+    function playRound(humanChoice, computerChoice)
     {
-        const finalScores = document.createElement("p");
-        const humanFinalScore = document.createTextNode("Human score: " + humanScore);
-        const computerFinalScore = document.createTextNode("Computer score: " + computerScore);
+        roundNumberText.textContent = ("Round " + roundNumber);
+        humanChoiceText.textContent = ("Human Choice: " + humanChoice);
+        computerChoiceText.textContent = ("computer Choice: " + computerChoice);
 
-        finalScores.appendChild(humanFinalScore);
-        finalScores.appendChild(computerFinalScore);
-        results.appendChild(finalScores);
+        let roundresults = getRoundResults(humanChoice, computerChoice);
+        updateScore(roundresults);
+
+        roundNumber++;
+    }
+    function isGameOver(desiredNumberOfRounds)
+    {
+        return roundNumber > desiredNumberOfRounds;
+    }
+    function generateGameOverText()
+    {
+        if(humanScore === computerScore)
+        {
+            return "it's a tie...";
+        }
+        else if(humanScore>computerScore)
+        {
+            return 'You won the game! :D';
+        }
+        else if(humanScore < computerScore)
+        {
+            return "You lost the game :(";
+        }
+    }
+    function handleClick(humanChoice)
+    {
+        if (isGameOver(numberOfRounds))
+        {
+            //handle game over
+            gameOverText.textContent = generateGameOverText(); 
+            return;
+        }
+
+        playRound(humanChoice, getComputerChoice());
+        //update ui
     }
 
-    //make buttons trigger playRound function
+    //GAME SCRIPT
+
+    //vars
+    let roundNumber = 1;
+    let humanScore = 0;
+    let computerScore = 0;
+
+    //query relvant elements
     const buttons = document.querySelectorAll("button");
+    const roundNumberText = document.querySelector("#round-number");
+    const humanChoiceText = document.querySelector("#human-choice");
+    const computerChoiceText = document.querySelector("#computer-choice");
+    const humanScoreText = document.querySelector("#human-score");
+    const computerScoreText = document.querySelector("#computer-score");
+    const gameOverText = document.querySelector("#game-over-text");
 
     buttons.forEach(btn =>
     {
         btn.addEventListener("click", event =>
         {
-            if (roundsPlayed < numberOfRounds)
-            {
-                playRound(event.target.id, getComputerChoice())
-            }
-            else
-            {
-                displayScores();
-            }
+            handleClick(btn.id);
         });
     });
 
+
 }
 
-let humanScore = 0;
-let computerScore = 0;
-
-//playGame(5);
+playGame(5);
