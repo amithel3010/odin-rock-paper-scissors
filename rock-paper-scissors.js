@@ -25,8 +25,36 @@ function getComputerChoice()
     }
 }
 
-function playGame(numberOfRounds)
+function capitalizeFirstLetter(string)
 {
+    let lowerCaseString = string.toLowerCase();
+
+    let firstLetter = lowerCaseString.slice(0, 1);
+    let restOfString = lowerCaseString.slice(1);
+
+    let capitalizedFirstLetter = firstLetter.toUpperCase();
+
+    let newString = capitalizedFirstLetter + restOfString;
+
+    return newString;
+}
+
+function playGame(numberOfRoundsToWin)
+{
+    function restartGame()
+    {
+        humanScore = 0;
+        computerScore = 0;
+        roundNumber = 1;
+        humanChoiceText.textContent = "";
+        computerChoiceText.textContent = "";
+        gameOverText.textContent = "";
+        humanScoreText.textContent = "";
+        computerScoreText.textContent = "";
+        roundNumberText.textContent = "";
+        buttons.forEach(btn => btn.disabled = false);
+
+    }
     function getRoundResults(humanChoice, computerChoice)
     {
         let roundWinner = "";
@@ -77,38 +105,53 @@ function playGame(numberOfRounds)
     {
         roundNumberText.textContent = ("Round " + roundNumber);
         humanChoiceText.textContent = ("Human Choice: " + humanChoice);
-        computerChoiceText.textContent = ("computer Choice: " + computerChoice);
+        computerChoiceText.textContent = ("Computer Choice: " + computerChoice);
 
         let roundresults = getRoundResults(humanChoice, computerChoice);
         updateScore(roundresults);
 
         roundNumber++;
     }
-    function isGameOver(desiredNumberOfRounds)
+    function isGameOver(numberOfRoundsToWin)
     {
-        return roundNumber > desiredNumberOfRounds;
+        return (humanScore === numberOfRoundsToWin || computerScore === numberOfRoundsToWin)
     }
     function generateGameOverText()
     {
-        if(humanScore === computerScore)
+        if (humanScore === computerScore)
         {
             return "it's a tie...";
         }
-        else if(humanScore>computerScore)
+        else if (humanScore > computerScore)
         {
             return 'You won the game! :D';
         }
-        else if(humanScore < computerScore)
+        else if (humanScore < computerScore)
         {
             return "You lost the game :(";
         }
     }
     function handleClick(humanChoice)
     {
-        if (isGameOver(numberOfRounds))
+        if (isGameOver(numberOfRoundsToWin))
         {
-            //handle game over
-            gameOverText.textContent = generateGameOverText(); 
+            gameOverText.textContent = generateGameOverText();
+            buttons.forEach(btn =>
+            {
+                btn.disabled = true;
+            })
+
+
+            let restartButton = document.querySelector("#rematch-button");
+            if (!restartButton)
+            {
+                restartButton = document.createElement("button");
+                restartButton.id = "rematch-button";
+                restartButton.textContent = "rematch?";
+                restartButton.addEventListener("click", restartGame)
+                contentDiv.appendChild(restartButton);
+            }
+
             return;
         }
 
@@ -124,6 +167,7 @@ function playGame(numberOfRounds)
     let computerScore = 0;
 
     //query relvant elements
+    const contentDiv = document.querySelector(".content");
     const buttons = document.querySelectorAll("button");
     const roundNumberText = document.querySelector("#round-number");
     const humanChoiceText = document.querySelector("#human-choice");
@@ -136,7 +180,7 @@ function playGame(numberOfRounds)
     {
         btn.addEventListener("click", event =>
         {
-            handleClick(btn.id);
+            handleClick( capitalizeFirstLetter(btn.id));
         });
     });
 

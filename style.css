@@ -1,0 +1,37 @@
+html,
+body {
+    height: 100%;
+    width: 100%;
+}
+
+.content {
+    height: 100%;
+    width: 100%;
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    background-color: lightskyblue;
+}
+
+#header{
+padding-bottom: 10px;
+}
+
+#buttons-container button{
+    width: 100px;
+    height: 100px;
+}
+
+#round-scores,
+#choices{
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+#game-over-text{
+    text-align: center;
+}
